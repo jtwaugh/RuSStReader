@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Copyright (C) 2026 Greg Homan (original C# RSS Reader)
+Rust/WASM port - SPDX-License-Identifier: AGPL-3.0-or-later
+Additional terms: See ADDITIONAL-TERMS.md in the repository root.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSS Reader (Rust + WASM)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="rss-app loading-screen">
+    <div class="loading-box">Loading RSS Reader WebAssembly module...</div>
+  </div>
+
+  <script type="module">
+    import init from "./pkg/rss_reader_wasm.js";
+
+    init().catch((err) => {
+      console.error("Failed to initialize RSS Reader WASM:", err);
+      const app = document.getElementById("app");
+      if (app) {
+        app.innerHTML = `<div class="startup-error-card">
+          <h1 class="startup-error-title">Unable to load WebAssembly module</h1>
+          <p class="startup-error-text">Run <code>wasm-pack build crates/rss-reader-wasm --target web --out-dir ../../web/pkg</code> and serve <code>web/</code> over HTTP.</p>
+          <pre class="startup-error-detail">${String(err)}</pre>
+        </div>`;
+      }
+    });
+  </script>
+</body>
+</html>

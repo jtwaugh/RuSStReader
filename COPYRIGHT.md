@@ -15,3 +15,12 @@ Third-party components retain their respective copyrights and licenses, as docum
 Contributions and modifications by other authors remain attributable to their respective copyright holders.
 
 This copyright notice does not imply that the original author endorses independently modified versions of the software.
+
+---
+
+## Modified Version Notice (RuSStReader)
+
+- **Modified on:** 2026-12-01
+- **Nature of modification:** Complete port/rewrite of Greg Homan's original C#/.NET/Avalonia RSS Reader into Rust and WebAssembly (`RuSStReader`), generated via a single AI prompt.
+- **License:** Retained under the GNU Affero General Public License, version 3 or later (`AGPL-3.0-or-later`), together with the additional terms in [ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md).
+- **No endorsement:** This modified version is independent and is not sponsored, approved, or endorsed by Greg Homan.

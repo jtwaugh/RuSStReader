@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rss-reader-core",
+    "crates/rss-reader-wasm",
+]
+
+[workspace.package]
+version = "2026.12.1-beta"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/jtwaugh/RuSStReader"
+authors = ["Greg Homan (original RSS Reader author)"]
+
+[profile.release]
+opt-level = "s"
+lto = true
