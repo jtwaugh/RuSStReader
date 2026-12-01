@@ -3,5 +3,12 @@
   "framework": null,
   "installCommand": "echo 'no npm install needed'",
   "buildCommand": "bash scripts/vercel-build.sh",
-  "outputDirectory": "web"
+  "outputDirectory": "web",
+  "rewrites": [
+    { "source": "/proxy/health", "destination": "/api/proxy?health=1" },
+    { "source": "/proxy", "destination": "/api/proxy" }
+  ],
+  "functions": {
+    "api/proxy.mjs": { "maxDuration": 30 }
+  }
 }
